@@ -1,0 +1,139 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        padding: 20px 0;
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .image-box {
+        width: 100%;
+        height: 250px;
+        background: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* Ensures the full image is visible */
+        transition: transform 0.5s ease;
+    }
+
+    .feature-card:hover .image-box img {
+        transform: scale(1.05);
+    }
+
+    .card-content {
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .card-content h3 {
+        color: var(--secondary);
+        font-weight: 700;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+    }
+
+    .card-content p {
+        color: var(--gray);
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        flex-grow: 1;
+    }
+
+    .amenities {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .amenity-tag {
+        background: rgba(255, 0, 128, 0.08);
+        color: var(--primary);
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .btn-book {
+        width: 100%;
+        text-align: center;
+        border-radius: 12px;
+        padding: 12px;
+        background: var(--gradient-main);
+        color: white;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-book:hover {
+        opacity: 0.9;
+        color: white;
+    }
+</style>
+
+<section class="container" style="padding: 60px 20px;">
+    <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+        <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--secondary); margin-bottom: 15px;">บริการของเรา</h2>
+        <div style="width: 80px; height: 4px; background: var(--gradient-main); margin: 0 auto; border-radius: 2px;"></div>
+        <p style="margin-top: 20px; color: var(--gray); font-size: 1.1rem;">เลือกสนามที่เหมาะกับไลฟ์สไตล์ของคุณ</p>
+    </div>
+
+    <div class="features-grid">
+        {% for service in services %}
+        <div class="feature-card">
+            <div class="image-box">
+                <img src="{{ service.image }}" alt="{{ service.name }}">
+            </div>
+            <div class="card-content">
+                <h3>{{ service.name }}</h3>
+                <p>{{ service.desc }}</p>
+
+                <div class="amenities">
+                    {% for amenity in service.amenities %}
+                    <span class="amenity-tag">
+                        <i class="fas fa-check-circle" style="margin-right: 4px;"></i> {{ amenity }}
+                    </span>
+                    {% endfor %}
+                </div>
+
+                <a href="{{ url_for('booking', service=service.name) }}" class="btn-book">จองสนามนี้</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="container" style="padding: 80px 20px;">
+    <div class="section-header" style="text-align: center;">
+        <h2>รายการจองของฉัน</h2>
+        <div class="underline"></div>
+        <p style="margin-top: 20px; color: var(--gray);">จัดการรายการจองสนามพรีเมียมของคุณ</p>
+    </div>
+
+    <div class="my-bookings-list" style="margin-top: 40px;">
+        <div class="table-container"
+            style="overflow-x: auto; background: white; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.05);">
+            <table style="width: 100%; border-collapse: collapse; min-width: 700px;">
+                <thead>
+                    <tr style="background: var(--gradient-main); color: white; text-align: left;">
+                        <th style="padding: 20px;">รหัสการจอง</th>
+                        <th style="padding: 20px;">สนาม</th>
+                        <th style="padding: 20px;">วันที่</th>
+                        <th style="padding: 20px;">เวลา</th>
+                        <th style="padding: 20px; text-align: center;">สถานะ</th>
+                        <th style="padding: 20px; text-align: center;">การจัดการ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr style="border-bottom: 1px solid #f0f2f5; transition: background 0.3s;"
+                        onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background='transparent'">
+                        <td style="padding: 20px; font-weight: 700; color: var(--secondary);">#BK-{{ booking.id }}</td>
+                        <td style="padding: 20px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div
+                                    style="width: 35px; height: 35px; background: rgba(255, 0, 128, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                {{ booking.service }}
+                            </div>
+                        </td>
+                        <td style="padding: 20px;"><i class="far fa-calendar-alt"
+                                style="margin-right: 5px; color: var(--gray);"></i> {{ booking.date }}</td>
+                        <td style="padding: 20px;"><i class="far fa-clock"
+                                style="margin-right: 5px; color: var(--gray);"></i> {{ booking.time }}</td>
+                        <td style="padding: 20px; text-align: center;">
+                            <span
+                                style="background: rgba(40, 167, 69, 0.1); color: #28a745; padding: 6px 15px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;">ยืนยันแล้ว</span>
+                        </td>
+                        <td style="padding: 20px; text-align: center;">
+                            <form action="{{ url_for('cancel_booking', booking_id=booking.id) }}" method="POST"
+                                onsubmit="return confirm('คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการจองนี้?')">
+                                <button type="submit" class="btn btn-outline btn-sm"
+                                    style="padding: 8px 15px; font-size: 0.8rem; border-color: #ff4b5c; color: #ff4b5c !important;">
+                                    <i class="fas fa-trash-alt" style="margin-right: 5px;"></i> ยกเลิก
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="padding: 60px; text-align: center;">
+                            <div style="font-size: 3rem; color: #eee; margin-bottom: 20px;">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <p style="color: var(--gray); font-size: 1.1rem; margin-bottom: 25px;">
+                                คุณยังไม่มีรายการจองในขณะนี้</p>
+                            <a href="{{ url_for('services') }}" class="btn btn-primary">จองสนามเลย</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<style>
+    .btn-outline:hover {
+        background: #ff4b5c !important;
+        color: white !important;
+        box-shadow: 0 5px 15px rgba(255, 75, 92, 0.3) !important;
+    }
+</style>
+{% endblock %}

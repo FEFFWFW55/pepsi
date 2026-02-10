@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="container"
+    style="min-height: 80vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+
+    <!-- Decorative Circle Behind Card -->
+    <div
+        style="position: absolute; width: 500px; height: 500px; background: var(--gradient-main); border-radius: 50%; opacity: 0.1; filter: blur(60px); z-index: -1; animation: float 10s infinite ease-in-out;">
+    </div>
+
+    <div class="form-container animate-text"
+        style="max-width: 450px; width: 100%; padding: 50px 40px; text-align: center; border: 2px solid rgba(255, 255, 255, 0.5);">
+
+        <div class="icon-box color-3"
+            style="width: 100px; height: 100px; margin-bottom: 30px; font-size: 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); animation: float 6s infinite ease-in-out;">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+
+        <h2 style="font-size: 2.2rem; margin-bottom: 10px; color: var(--dark); font-weight: 800;">ยินดีต้อนรับ</h2>
+        <p style="margin-bottom: 30px; color: var(--gray);">กรุณากรอกรหัสนักศึกษาเพื่อเข้าสู่ระบบ</p>
+
+        <form action="{{ url_for('login') }}" method="POST">
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="form-group" style="text-align: left;">
+                <label for="student_id"
+                    style="font-weight: 700; margin-left: 10px; color: var(--secondary);">รหัสนักศึกษา</label>
+                <div style="position: relative;">
+                    <i class="fas fa-id-card"
+                        style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="text" id="student_id" name="student_id" class="form-control" required maxlength="13"
+                        minlength="13" pattern="\d{13}" placeholder="xxxxxxxxxxxxx" title="กรุณากรอกตัวเลข 13 หลัก"
+                        style="padding-left: 45px; height: 50px; border-radius: 50px; border: 2px solid transparent; background: rgba(255,255,255,0.8); transition: all 0.3s;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+                style="width: 100%; margin-top: 20px; padding: 15px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(255, 0, 128, 0.2);">
+                เข้าสู่ระบบ <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+            </button>
+        </form>
+    </div>
+</section>
+
+<style>
+    /* Custom simple input focus for this page */
+    input:focus {
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 4px rgba(255, 0, 128, 0.1) !important;
+        background: white !important;
+    }
+</style>
+{% endblock %}

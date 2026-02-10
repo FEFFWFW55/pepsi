@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section">
+    <h1>Dashboard สำหรับผู้ดูแลระบบ</h1>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <p>ยินดีต้อนรับ Admin, นี่คือรายการจองทั้งหมดในระบบ</p>
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-outline"
+            style="border: 1px solid #333; color: #333;">ออกจากระบบ Admin</a>
+    </div>
+
+    <div class="table-responsive"
+        style="overflow-x: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <table class="table" style="width: 100%; border-collapse: collapse; min-width: 600px;">
+            <thead style="background-color: #f8f9fa;">
+                <tr>
+                    <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">ID</th>
+                    <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">บริการ</th>
+                    <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">ผู้จอง</th>
+                    <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">เบอร์โทร</th>
+                    <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">วันที่จอง</th>
+                    <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">เวลาจอง</th>
+                    <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">รหัสนักศึกษา</th>
+                    <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: center;">จัดการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                    <td style="padding: 12px;">{{ booking.id }}</td>
+                    <td style="padding: 12px;">{{ booking.service_name }}</td>
+                    <td style="padding: 12px;">{{ booking.name }}</td>
+                    <td style="padding: 12px;">{{ booking.phone }}</td>
+                    <td style="padding: 12px;">{{ booking.booking_date }}</td>
+                    <td style="padding: 12px;">{{ booking.booking_time }}</td>
+                    <td style="padding: 12px;">{{ booking.student_id or '-' }}</td>
+                    <td style="padding: 12px; text-align: center;">
+                        <form action="{{ url_for('delete_booking', booking_id=booking.id) }}" method="POST"
+                            onsubmit="return confirm('ยืนยันลบข้อมูลการจองนี้? การกระทำนี้ไม่สามารถย้อนกลับได้');"
+                            style="display:inline;">
+                            <button type="submit"
+                                style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.9em;">
+                                <i class="fas fa-trash-alt"></i> ลบ
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="padding: 20px; text-align: center; color: #666;">
+                        <i class="fas fa-info-circle"></i> ไม่พบข้อมูลการจองในระบบ
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

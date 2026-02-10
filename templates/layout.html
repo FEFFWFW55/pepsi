@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else 'PEPSI' }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('home') }}" class="logo">
+                <i class="fas fa-calendar-check"></i> PEPSI
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">หน้าแรก</a></li>
+                <li><a href="{{ url_for('services') }}">รายการสนาม</a></li>
+                <li><a href="{{ url_for('status') }}">สถานะสนาม</a></li>
+                <li><a href="{{ url_for('my_bookings') }}">รายการจองของฉัน</a></li>
+
+                <li><a href="{{ url_for('contact') }}">ติดต่อเรา</a></li>
+                {% if session.get('user') %}
+                <li><span class="user-info"><i class="fas fa-user"></i> {{ session['user'] }}</span></li>
+                <li><a href="{{ url_for('logout') }}" class="btn btn-outline">ออกจากระบบ</a></li>
+                {% else %}
+                <li><a href="{{ url_for('login') }}" class="btn btn-nav">เข้าสู่ระบบ</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('booking') }}" class="btn btn-primary">จองเลย</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages container">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {% if category == 'success' %}
+                <i class="fas fa-check-circle"></i>
+                {% elif category == 'danger' %}
+                <i class="fas fa-exclamation-circle"></i>
+                {% elif category == 'warning' %}
+                <i class="fas fa-exclamation-triangle"></i>
+                {% else %}
+                <i class="fas fa-info-circle"></i>
+                {% endif %}
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>PEPSI</h3>
+                <p>บริการจองออนไลน์ที่ง่ายและสดใสที่สุดสำหรับคุณ</p>
+            </div>
+            <div class="footer-section">
+                <h3>ลิงก์ด่วน</h3>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">หน้าแรก</a></li>
+                    <li><a href="{{ url_for('services') }}">จองสนาม</a></li>
+                    <li><a href="{{ url_for('status') }}">สถานะการจอง</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>โซเชียล</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-line"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 PEPSI. สงวนลิขสิทธิ์
+        </div>
+    </footer>
+
+    <script>
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="container" style="padding: 80px 20px;">
+    <div class="section-header" style="text-align: center;">
+        <h2>จองบริการ</h2>
+        <div class="underline"></div>
+    </div>
+
+    <div class="form-container">
+        <form action="{{ url_for('booking') }}" method="POST" id="booking-form">
+            <div class="form-group delay-1">
+                <label for="name">ชื่อ-นามสกุล</label>
+                <input type="text" id="name" name="name" class="form-control" required placeholder="กรอกชื่อของคุณ">
+            </div>
+
+            <div class="form-group delay-2">
+                <label for="phone">เบอร์โทรศัพท์</label>
+                <input type="tel" id="phone" name="phone" class="form-control" required placeholder="08x-xxx-xxxx">
+            </div>
+
+            <div class="form-group delay-3">
+                <label for="date">วันที่ต้องการจอง</label>
+                <input type="date" id="date" name="date" class="form-control" required>
+            </div>
+
+            <div class="form-group delay-4">
+                <label for="service">ประเภทบริการ</label>
+                <select id="service" name="service" class="form-control" required>
+                    <option value="" disabled {{ 'selected' if not selected else '' }}>เลือกบริการ...</option>
+                    {% for service in services %}
+                    <option value="{{ service.name }}" data-amenities='{{ service.amenities|tojson }}' {{ 'selected' if
+                        selected==service.name else '' }}>{{ service.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group delay-5" id="time-group">
+                <label>ช่วงเวลาที่ต้องการ</label>
+                <div class="time-grid" id="time-grid">
+                    <div class="time-slot" data-time="08:00">08:00</div>
+                    <div class="time-slot" data-time="09:00">09:00</div>
+                    <div class="time-slot" data-time="10:00">10:00</div>
+                    <div class="time-slot" data-time="11:00">11:00</div>
+                    <div class="time-slot" data-time="13:00">13:00</div>
+                    <div class="time-slot" data-time="14:00">14:00</div>
+                    <div class="time-slot" data-time="15:00">15:00</div>
+                    <div class="time-slot" data-time="16:00">16:00</div>
+                </div>
+                <input type="hidden" id="time-input" name="time" required>
+            </div>
+
+            <script>
+                const serviceSelect = document.getElementById('service');
+                const timeGrid = document.getElementById('time-grid');
+                const timeInput = document.getElementById('time-input');
+
+                // Time slot selection logic
+                timeGrid.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('time-slot')) {
+                        document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+                        e.target.classList.add('selected');
+                        timeInput.value = e.target.dataset.time;
+                    }
+                });
+            </script>
+
+            <button type="submit" class="btn btn-primary delay-7"
+                style="width: 100%; margin-top: 20px;">ยืนยันการจอง</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
